@@ -379,7 +379,7 @@ export default function ArcProjectCarousel() {
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="mb-4 text-xl font-medium uppercase tracking-[0.2em] text-muted-foreground">
               Selected Work
             </p>
 

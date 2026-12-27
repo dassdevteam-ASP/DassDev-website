@@ -294,8 +294,6 @@ export default function BuildShipMaintain() {
                     <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
                       DASS DEV
                     </span>
-
-                    <FaArrowRight className="size-3 text-muted-foreground transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
                 </motion.article>
               );

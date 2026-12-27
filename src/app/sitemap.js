@@ -1,4 +1,4 @@
-const BASE_URL = "https://dassdev.vercel.app";
+const BASE_URL = "https://www.dassdev.agency";
 
 export default function sitemap() {
   return [

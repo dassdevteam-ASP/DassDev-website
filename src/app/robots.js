@@ -7,6 +7,6 @@ export default function robots() {
       },
     ],
 
-    sitemap: "https://dassdev.vercel.app/sitemap.xml",
+    sitemap: "https://www.dassdev.agency/sitemap.xml",
   };
 }

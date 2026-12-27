@@ -196,11 +196,11 @@ export default function FAQ2({
     >
       {/* Header */}
       <div className="mx-auto mb-10 max-w-xl text-center md:mb-12">
-        <p className="text-muted-foreground mb-4 inline-flex items-center gap-1.5 text-xs font-medium tracking-widest uppercase">
+        {/* <p className="text-muted-foreground mb-4 inline-flex items-center gap-1.5 text-xs font-medium tracking-widest uppercase">
           <span className="bg-muted-foreground inline-block h-1 w-1 rounded-full" />
 
           {badge}
-        </p>
+        </p> */}
 
         <h2 className="text-foreground mb-4 text-3xl leading-tight font-bold tracking-tight sm:text-4xl md:text-5xl">
           {title}

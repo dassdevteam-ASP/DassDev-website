@@ -50,7 +50,7 @@ export default function TestimonialVideoCarousel() {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+          <p className="mb-4 text-xl font-medium uppercase tracking-[0.2em] text-muted-foreground">
             Client Stories
           </p>
 
