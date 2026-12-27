@@ -7,6 +7,7 @@ import PageLoadering from "@/components/PageLoader";
 import { ChatWidget } from "@/components/ai-chat/ChatWidget";
 import Script from "next/script";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -144,8 +145,10 @@ export default function RootLayout({ children }) {
 
       `}
             </Script>
+                <Suspense fallback={<div/>}>
 
             <GoogleAnalytics />
+                </Suspense>
           </>
         )}
         <PageLoadering />
