@@ -269,11 +269,11 @@ export function Footer16({
 
           <motion.div
             variants={riseVariants}
-            className="mt-4 flex flex-col border-t border-white/11 pt-4 sm:mt-9 sm:flex-row sm:items-start gap-2 sm:justify-between"
+            className="mt-4 flex flex-col border-t border-white/11 pt-4 sm:mt-9 sm:px-10 sm:flex-row-reverse sm:items-start gap-2 sm:justify-between"
           >
             <p className="text-sm font-normal text-zinc-400/76">{copyright}</p>
 
-            <div className="flex flex-col sm:items-end">
+            <div className="flex flex-col sm:items-baseline">
               <motion.ul
                 variants={listVariants}
                 className="flex items-center gap-1 sm:justify-end"
@@ -298,7 +298,7 @@ export function Footer16({
 
               <motion.ul
                 variants={listVariants}
-                className="flex flex-wrap items-center gap-x-5 sm:justify-end"
+                className="flex flex-wrap items-center gap-x-5"
               >
                 {legalLinks.map((link) => (
                   <motion.li variants={linkVariants} key={link.label}>
