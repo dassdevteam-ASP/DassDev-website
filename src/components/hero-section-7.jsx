@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowRight, Menu, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import StatsParallax from "./stats-2";
+import { trackCTAClick } from "@/lib/analytics";
 
 const DeviceScreen = ({ type }) => {
   if (type === "laptop") {
@@ -39,9 +40,7 @@ const DeviceScreen = ({ type }) => {
             <h3 className="mt-2 text-[17px] font-bold leading-[1.05] text-foreground">
               Building Digital
               <br />
-              <span className="text-violet-500">
-                Solutions That Scale
-              </span>
+              <span className="text-violet-500">Solutions That Scale</span>
             </h3>
 
             <p className="mt-2 max-w-36.25 text-[6px] leading-relaxed text-muted-foreground">
@@ -64,9 +63,7 @@ const DeviceScreen = ({ type }) => {
                     Performance
                   </span>
 
-                  <span className="text-[6px] text-emerald-500">
-                    +42%
-                  </span>
+                  <span className="text-[6px] text-emerald-500">+42%</span>
                 </div>
 
                 <div className="mt-2 flex h-12 items-end gap-1">
@@ -81,9 +78,7 @@ const DeviceScreen = ({ type }) => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div className="rounded-lg border border-border bg-muted/40 p-2">
-                  <p className="text-[5px] text-muted-foreground">
-                    Conversion
-                  </p>
+                  <p className="text-[5px] text-muted-foreground">Conversion</p>
 
                   <p className="mt-1 text-[11px] font-bold text-foreground">
                     +27%
@@ -91,9 +86,7 @@ const DeviceScreen = ({ type }) => {
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/40 p-2">
-                  <p className="text-[5px] text-muted-foreground">
-                    Speed
-                  </p>
+                  <p className="text-[5px] text-muted-foreground">Speed</p>
 
                   <p className="mt-1 text-[11px] font-bold text-foreground">
                     &lt;50ms
@@ -200,9 +193,7 @@ const DeviceScreen = ({ type }) => {
               50+
             </p>
 
-            <p className="mt-0.5 text-[5px] text-muted-foreground">
-              Projects
-            </p>
+            <p className="mt-0.5 text-[5px] text-muted-foreground">Projects</p>
           </div>
 
           <div className="rounded-lg bg-violet-100 p-2 text-center dark:bg-violet-950/40">
@@ -312,12 +303,7 @@ export function FloatingTechHero({
   description = "From powerful websites to scalable web applications, we help businesses grow with modern technology, clean design, and seamless user experiences.",
 }) {
   return (
-    <section
-      className={cn(
-        "relative w-full overflow-hidden ",
-        className,
-      )}
-    >
+    <section className={cn("relative w-full overflow-hidden ", className)}>
       <DecorativeLines />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
@@ -334,9 +320,7 @@ export function FloatingTechHero({
             <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.045em] text-foreground sm:text-5xl md:text-6xl lg:text-[4.4rem]">
               We Build Digital
               <br />
-              <span className="text-muted-foreground">
-                Experiences
-              </span>
+              <span className="text-muted-foreground">Experiences</span>
               <br />
               That Drive Results.
             </h1>
@@ -348,15 +332,28 @@ export function FloatingTechHero({
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
               <a
                 href="#projects"
+                onClick={() =>
+                  trackCTAClick({
+                    buttonName: "Our Work",
+                    section: "hero",
+                    destination: "#projects",
+                  })
+                }
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-slate-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-700 hover:shadow-xl hover:shadow-violet-500/30"
               >
                 Our Work
-
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
 
               <a
                 href="#contact"
+                onClick={() =>
+                  trackCTAClick({
+                    buttonName: "Let's Talk",
+                    section: "hero",
+                    destination: "#contact",
+                  })
+                }
                 className="inline-flex items-center justify-center rounded-xl border border-border bg-background/80 px-6 py-3.5 text-sm font-semibold text-foreground shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-400 hover:bg-background"
               >
                 Let's Talk

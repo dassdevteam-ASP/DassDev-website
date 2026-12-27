@@ -1,4 +1,4 @@
-const BASE_URL = "https://dassdev.vercel.app";
+const BASE_URL = "https://www.dassdev.agency";
 
 const ORGANIZATION_ID = `${BASE_URL}/#organization`;
 const WEBSITE_ID = `${BASE_URL}/#website`;

@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
 import { useState } from "react";
-
+import { ArrowRight } from "lucide-react";
 const bentoCardClass = cn(
   "group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-muted p-4 lg:p-6 antialiased transition-all duration-500",
   "shadow-[inset_0_0_2px_2px_rgba(255,255,255,1),inset_0_0_0_1px_rgba(0,0,0,0.12),0_1px_2px_-1px_rgba(0,0,0,0.08),0_8px_24px_-12px_rgba(0,0,0,0.12)]",
@@ -850,7 +850,7 @@ export default function Bento2({ className }) {
           <div className="mb-4 flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-primary" />
 
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            <span className="text-xl font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               What we build
             </span>
           </div>
@@ -964,23 +964,46 @@ export default function Bento2({ className }) {
             </motion.article>
           ))}
         </div>
+            {/* BOTTOM STATEMENT */}
 
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: 14,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: false,
+                amount: 0.2,
+              }}
+              transition={{
+                duration: 0.45,
+                delay: 0.15,
+              }}
+              className="group mt-6 flex flex-col gap-4 rounded-2xl border border-primary/20 bg-primary/[0.04] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+            >
+              <div>
+                <p className="text-xl font-semibold text-foreground">
+                 Need something custom?
+                </p>
+              </div>
+
+              <a
+                href="#contact"
+                className="inline-flex shrink-0 items-center gap-2 text-xl font-semibold text-primary transition-colors hover:text-primary/80"
+              >
+                Tell us what you want to build
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </a>
+            </motion.div>
         {/* Bottom service statement */}
         <div className="mt-6 flex flex-col gap-3 border-t border-border/50 pt-6 md:flex-row md:items-center md:justify-between">
           <p className="text-sm text-muted-foreground">
-            Need something custom?
+            
           </p>
-
-          <motion.a
-            href="/contact"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-foreground"
-            whileHover={{ x: 3 }}
-          >
-            Tell us what you want to build
-            <span className="transition-transform group-hover:translate-x-1">
-              →
-            </span>
-          </motion.a>
         </div>
       </div>
     </section>

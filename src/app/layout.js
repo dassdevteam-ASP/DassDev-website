@@ -5,6 +5,8 @@ import { Toaster } from "sonner";
 import StructuredData from "@/components/seo/StructuredData";
 import PageLoadering from "@/components/PageLoader";
 import { ChatWidget } from "@/components/ai-chat/ChatWidget";
+import Script from "next/script";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,7 +17,8 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-const BASE_URL = "https://dassdev.vercel.app";
+const BASE_URL = "https://www.dassdev.agency";
+
 export const metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
@@ -79,8 +82,6 @@ export const metadata = {
         alt: "DASS DEV. builds — Websites, Web Apps & Agentic AI",
       },
     ],
-    locale: "en_US",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
@@ -109,6 +110,7 @@ export const metadata = {
   },
 };
 
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 export default function RootLayout({ children }) {
   return (
     <html
@@ -116,6 +118,36 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {GA_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+              strategy="afterInteractive"
+            />
+
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag(){dataLayer.push(arguments);}
+
+        window.gtag = gtag;
+
+        gtag('js', new Date());
+
+        gtag('config', '${GA_ID}', {
+
+          send_page_view: false
+
+        });
+
+      `}
+            </Script>
+
+            <GoogleAnalytics />
+          </>
+        )}
         <PageLoadering />
         <ThemeProvider>
           <StructuredData />

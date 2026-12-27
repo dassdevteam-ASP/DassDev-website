@@ -43,6 +43,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { LAUNCH_AT } from "@/lib/launch-config";
+import { trackCTAClick, trackSectionNavigation } from "@/lib/analytics";
 
 export default function Navigation2() {
   const { theme, triggerSwipe, isAnimating } = useSwipeTheme();
@@ -76,8 +77,7 @@ export default function Navigation2() {
           <Link
             href="/"
             onClick={(event) => {
-              event.preventDefault();
-
+              trackSectionNavigation("home");
               window.scrollTo({
                 top: 0,
                 behavior: "smooth",
@@ -152,7 +152,10 @@ export default function Navigation2() {
                 {/* ================================================= */}
 
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="h-auto rounded-xl bg-transparent px-3 py-2 text-sm font-medium text-neutral-700 transition-all hover:bg-neutral-100 hover:text-neutral-950 focus:bg-neutral-100 focus:text-neutral-950 data-[state=open]:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800/60 dark:hover:text-white dark:focus:bg-neutral-800/60 dark:focus:text-white dark:data-[state=open]:bg-neutral-800/60">
+                  <NavigationMenuTrigger
+                    onClick={() => trackSectionNavigation("services")}
+                    className="h-auto rounded-xl bg-transparent px-3 py-2 text-sm font-medium text-neutral-700 transition-all hover:bg-neutral-100 hover:text-neutral-950 focus:bg-neutral-100 focus:text-neutral-950 data-[state=open]:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800/60 dark:hover:text-white dark:focus:bg-neutral-800/60 dark:focus:text-white dark:data-[state=open]:bg-neutral-800/60"
+                  >
                     Services
                   </NavigationMenuTrigger>
 
@@ -290,7 +293,16 @@ export default function Navigation2() {
                               the best way forward.
                             </p>
                           </div>
-                          <Link href="/#contact">
+                          <Link
+                            href="/#contact"
+                            onClick={() =>
+                              trackCTAClick({
+                                buttonName: "Start a project",
+                                section: "navbar_desktop",
+                                destination: "#contact",
+                              })
+                            }
+                          >
                             <Button
                               variant="ghost"
                               className="group h-auto p-0 text-sm font-semibold"
@@ -313,6 +325,7 @@ export default function Navigation2() {
                 <NavigationMenuItem>
                   <NavigationMenuLink
                     href="#projects"
+                    onClick={() => trackSectionNavigation("projects")}
                     className="rounded-xl bg-transparent px-3 py-2 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-800/60 dark:hover:text-white"
                   >
                     Work
@@ -326,6 +339,7 @@ export default function Navigation2() {
                 <NavigationMenuItem>
                   <NavigationMenuLink
                     href="#process"
+                    onClick={() => trackSectionNavigation("process")}
                     className="rounded-xl bg-transparent px-3 py-2 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-800/60 dark:hover:text-white"
                   >
                     Process
@@ -339,6 +353,7 @@ export default function Navigation2() {
                 <NavigationMenuItem>
                   <NavigationMenuLink
                     href="#why-us"
+                    onClick={() => trackSectionNavigation("why-us")}
                     className="rounded-xl bg-transparent px-3 py-2 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-800/60 dark:hover:text-white"
                   >
                     Why DASS DEV
@@ -352,6 +367,7 @@ export default function Navigation2() {
                 <NavigationMenuItem>
                   <NavigationMenuLink
                     href="#about"
+                    onClick={() => trackSectionNavigation("about")}
                     className="rounded-xl bg-transparent px-3 py-2 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-800/60 dark:hover:text-white"
                   >
                     About
@@ -388,6 +404,13 @@ export default function Navigation2() {
 
             <Link
               href="/#contact"
+              onClick={() =>
+                trackCTAClick({
+                  buttonName: "Start a project",
+                  section: "navbar_desktop",
+                  destination: "#contact",
+                })
+              }
               className="group inline-flex h-10 items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_25px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-lg dark:text-black"
             >
               Start a project
@@ -467,6 +490,7 @@ export default function Navigation2() {
                 <div className="flex flex-col gap-1">
                   <Link
                     href="#projects"
+                    onClick={() => trackSectionNavigation("projects")}
                     className="rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-neutral-100 hover:text-primary dark:hover:bg-neutral-900"
                   >
                     Work
@@ -536,6 +560,7 @@ export default function Navigation2() {
 
                   <Link
                     href="#process"
+                    onClick={() => trackSectionNavigation("process")}
                     className="rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-neutral-100 hover:text-primary dark:hover:bg-neutral-900"
                   >
                     Process
@@ -543,6 +568,7 @@ export default function Navigation2() {
 
                   <Link
                     href="#why-us"
+                    onClick={() => trackSectionNavigation("why-us")}
                     className="rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-neutral-100 hover:text-primary dark:hover:bg-neutral-900"
                   >
                     Why DASS DEV
@@ -550,6 +576,7 @@ export default function Navigation2() {
 
                   <Link
                     href="#about"
+                    onClick={() => trackSectionNavigation("about")}
                     className="rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-neutral-100 hover:text-primary dark:hover:bg-neutral-900"
                   >
                     About
@@ -561,6 +588,13 @@ export default function Navigation2() {
                 <div className="mt-auto border-t border-neutral-200 pt-6 dark:border-neutral-800">
                   <Link
                     href="/#contact"
+                    onClick={() =>
+                      trackCTAClick({
+                        buttonName: "Start a project",
+                        section: "navbar_mobile",
+                        destination: "#contact",
+                      })
+                    }
                     className="group flex w-full items-center justify-center rounded-xl bg-primary py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-lg dark:text-black"
                   >
                     Start a project

@@ -137,10 +137,10 @@ export function ChatWidget() {
               handlePopupClick();
             }
           }}
-          className="fixed bottom-28 right-6 z-40 max-w-xs cursor-pointer animate-in fade-in slide-in-from-bottom-4 duration-500 md:bottom-32 md:right-8"
+          className="fixed bottom-32 right-6 z-40 max-w-xs cursor-pointer animate-in fade-in slide-in-from-bottom-4 duration-500 md:bottom-36 md:right-8"
         >
-          <div className="rounded-lg border border-border bg-card px-4 py-3 shadow-lg transition-colors hover:bg-accent">
-            <p className="text-sm font-medium text-foreground">
+          <div className="rounded-lg border border-border bg-card-foreground px-4 py-3 shadow-lg transition-colors hover:bg-accent-foreground">
+            <p className="text-sm font-medium text-card">
               {POPUP_MESSAGES[currentPopup]}
             </p>
           </div>

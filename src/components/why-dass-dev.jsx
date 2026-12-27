@@ -78,7 +78,7 @@ export default function WhyDassDev() {
             }}
             className="lg:sticky lg:top-28"
           >
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-muted/40 px-3 py-1.5 text-xl font-medium text-foreground">
               <Sparkles className="size-3.5 text-primary" />
               Why DASS DEV
             </div>

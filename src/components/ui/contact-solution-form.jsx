@@ -2,7 +2,7 @@
 
 import { useForm, Controller } from "react-hook-form";
 import { toast } from "sonner";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -32,6 +32,7 @@ import {
 
 import { FaPhoneAlt } from "react-icons/fa";
 import Link from "next/link";
+import { trackFormError, trackFormStart, trackLeadGenerated } from "@/lib/analytics";
 
 const LEAD_FORM_URL = process.env.NEXT_PUBLIC_LEAD_FORM_URL;
 
@@ -46,8 +47,8 @@ const defaultProps = {
 
   contactInfo: {
     email: "dassdev.team@gmail.com",
-    phone: "+91 99669 83223",
-    whatsapp: "+91 99669 83223",
+    phone: "+91 84649 69872",
+    whatsapp: "+91 84649 69872",
   },
 
   serviceOptions: [
@@ -100,6 +101,16 @@ export default function ContactSolutionForm(props = {}) {
   };
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const hasTrackedFormStart = useRef(false);
+
+  const handleFormInteraction = () => {
+    if (hasTrackedFormStart.current) return;
+
+    hasTrackedFormStart.current = true;
+
+    trackFormStart("contact_form");
+  };
 
   const {
     register,
@@ -177,11 +188,14 @@ export default function ContactSolutionForm(props = {}) {
         throw new Error("Invalid response received from the server.");
       }
 
-      if (!response.ok || result.success === false) {
+      if (!response.ok || result.success !== true) {
         throw new Error(
           result.message || `Request failed with status ${response.status}`,
         );
       }
+      // GA4: Track successful lead generation
+      trackLeadGenerated();
+
       toast.success("Project enquiry sent successfully.", {
         description: "We'll review your project and get back to you soon.",
         position: "top-right",
@@ -191,6 +205,9 @@ export default function ContactSolutionForm(props = {}) {
 
       onSubmit?.(data);
     } catch (error) {
+      // GA4: Track failed form submission
+      trackFormError("submission_error");
+
       console.error("Project enquiry submission failed:", error);
 
       toast.error("We couldn't send your enquiry.", {
@@ -267,7 +284,7 @@ export default function ContactSolutionForm(props = {}) {
               </div>
             </Link>
             <Link
-              href={`https://wa.me/${contactInfo.whatsapp}`}
+              href={`https://wa.me/${contactInfo.whatsapp}?text=hi`}
               className="group flex items-center gap-3 rounded-2xl bg-muted p-1 transition-transform duration-200 hover:-translate-y-0.5"
             >
               <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-card">
@@ -296,6 +313,8 @@ export default function ContactSolutionForm(props = {}) {
           <CardContent className="p-6 sm:p-8">
             <form
               onSubmit={handleFormSubmit(onSubmitForm)}
+              onFocusCapture={handleFormInteraction}
+              onChangeCapture={handleFormInteraction}
               className="flex flex-col gap-5"
             >
               <div
