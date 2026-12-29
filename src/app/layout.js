@@ -30,7 +30,7 @@ export const metadata = {
     "DASS DEV builds, designs, and maintains modern websites, web applications, and AI-powered digital solutions.",
   manifest: "/site.webmanifest",
   verification: {
-    google: "RcNyzzvd_HOyBN3luWVtfRqBpV9nTSHYnpOSJmr_4Qc",
+    google: "eVkfjtChFb_e5538rwRguIbG6DSjIGFXs_UkxKJmG6c",
   },
   keywords: [
     "DASS DEV",
