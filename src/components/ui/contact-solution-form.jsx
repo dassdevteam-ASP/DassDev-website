@@ -46,7 +46,7 @@ const defaultProps = {
     "Tell us what you're trying to build. We'll help you turn the idea into a fast, polished website that is ready to ship.",
 
   contactInfo: {
-    email: "dassdev.team@gmail.com",
+    email: "hello@dassdev.agency",
     phone: "+91 84649 69872",
     whatsapp: "+91 84649 69872",
   },
